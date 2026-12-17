@@ -16,9 +16,11 @@ For behavior changes:
 
 1. Write a focused test expressing the expected behavior before implementation.
 2. Run it and confirm a meaningful behavioral failure; a missing symbol or compile/import error alone is not a sufficient red step.
-3. Implement the smallest change that passes.
-4. Rerun the focused test, then relevant full checks.
-5. Refactor only while tests remain green.
+3. Commit the failing test before implementation.
+4. Push the failing-test commit and open a pull request before implementation.
+5. Implement the smallest change that passes.
+6. Rerun the focused test, then relevant full checks.
+7. Refactor only while tests remain green.
 
 Cover user-visible states and failures, not only happy paths. Surface configuration, pCloud, and database errors explicitly; do not silently return empty or success-shaped fallback data.
 
