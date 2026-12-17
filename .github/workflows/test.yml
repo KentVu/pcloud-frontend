@@ -31,3 +31,9 @@ jobs:
 
       - name: Build server
         run: npm run build --workspace server
+
+      - name: Type-check and lint frontend
+        run: npm run lint --workspace web
+
+      - name: Build frontend
+        run: npm run build --workspace web
