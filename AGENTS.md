@@ -4,7 +4,7 @@ This is a personal, local-first pCloud file-tagging frontend. Read `plan.md` bef
 
 ## Project boundaries
 
-- Keep the pCloud credential file and auth token in the local Python service. Never read credentials from frontend code, return tokens to the browser, or include real credentials in tests, logs, screenshots, or docs.
+- Keep the pCloud credential file and auth token in the local TypeScript service. Never read credentials from frontend code, return tokens to the browser, or include real credentials in tests, logs, screenshots, or docs.
 - Bind the service to loopback only. Keep development CORS limited to the configured frontend origin.
 - Treat pCloud as read-only in the MVP. Do not add file/folder mutations or account-wide behavior unless the user asks.
 - Store tags in local SQLite and associate them with numeric pCloud file IDs, not names or paths.
@@ -26,7 +26,7 @@ Cover user-visible states and failures, not only happy paths. Surface configurat
 
 - Keep the frontend (`web/`) and backend (`server/`) concerns separate.
 - Put pCloud HTTP access behind a small backend adapter so it can be tested independently.
-- Keep pCloud IDs lossless across API, Python, JSON, and SQLite boundaries.
+- Keep pCloud IDs lossless across API, TypeScript, JSON, and SQLite boundaries. Use string IDs across HTTP/JSON and `bigint` for SQLite or internal numeric operations.
 - Preserve existing tags across refreshes and file renames/moves; do not discard tag data merely because a file is temporarily absent from a listing.
 - Avoid adding dependencies or abstractions without a need in the plan or a demonstrated implementation requirement.
 - Update `plan.md` when a user-approved architectural or scope decision changes the plan.

@@ -9,12 +9,12 @@ The pCloud API exposes file and folder operations, but no general-purpose custom
 ## Recommended stack
 
 - **Frontend:** React, TypeScript, Vite, and Vitest with React Testing Library.
-- **Local API:** Python, FastAPI, and Pydantic.
-- **Persistence:** SQLite, accessed through SQLAlchemy 2.x.
-- **Integration tests:** pytest and FastAPI's test client; mock pCloud HTTP responses rather than using a real account.
+- **Local API:** Node.js, Fastify, and TypeScript.
+- **Persistence:** SQLite, accessed through Node's built-in `node:sqlite` module.
+- **Integration tests:** Vitest and Fastify's injected request API; mock pCloud HTTP responses rather than using a real account.
 - **End-to-end smoke test:** Playwright after the main user flow is in place.
 
-This uses Python as the backend default, reflecting the cross-project preference provided for this workspace. Keep the frontend and backend in separate `web/` and `server/` directories.
+Use TypeScript end to end. Keep the frontend and backend in separate `web/` and `server/` directories, with shared API contract types in `shared/` as the application grows.
 
 ## Architecture and data boundaries
 
@@ -35,15 +35,15 @@ Suggested initial tables:
 - `tags`: normalized unique tag name and display name.
 - `file_tags`: file ID/tag ID association with a unique constraint on the pair.
 
-Use SQLite integer storage for pCloud IDs and ensure the Python/JSON boundary preserves 64-bit values. Add database migrations when schema changes begin; do not make tag state depend on a full pCloud rescan.
+Use SQLite integer storage for pCloud IDs and ensure the TypeScript/JSON boundary preserves 64-bit values. Use strings at JSON boundaries and `bigint` only at the SQLite and internal numeric boundary. Add database migrations when schema changes begin; do not make tag state depend on a full pCloud rescan.
 
 ## Test-driven delivery plan
 
 Use red-green-refactor for each behavior: add a focused test first, run it and confirm a meaningful behavioral failure (not just a missing import or symbol), implement the smallest change, then rerun the focused test before refactoring. Keep pCloud calls behind a small adapter so service and UI tests can use deterministic fixtures.
 
 1. **Bootstrap and configuration**
-   - Add failing tests for valid/missing/malformed config, unsupported base URLs, and secret redaction.
-   - Implement config loading and startup diagnostics. Never include the token in errors, logs, test snapshots, or API responses.
+   - Add failing Vitest tests for valid/missing/malformed config, unsupported base URLs, and secret redaction.
+   - Implement typed config loading and startup diagnostics. Never include the token in errors, logs, test snapshots, or API responses.
    - Add fake config fixtures only; never read the real account config in tests.
 2. **pCloud listing adapter**
    - Add HTTP-mocked tests for `listfolder`, including nested folders, files, 64-bit IDs, API errors, and empty results.
