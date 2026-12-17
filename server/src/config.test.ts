@@ -59,4 +59,15 @@ describe("loadPCloudConfig", () => {
       "Unsupported pCloud base URL",
     );
   });
+
+  it("rejects malformed JSON with a redacted error", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "pcloud-config-"));
+    temporaryDirectories.push(directory);
+    const configPath = join(directory, "pcloud.json");
+    await writeFile(configPath, '{"auth_token":"secret-token"');
+
+    await expect(loadPCloudConfig(configPath)).rejects.toThrow(
+      "pCloud config file contains invalid JSON",
+    );
+  });
 });
