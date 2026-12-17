@@ -3,7 +3,7 @@ import { PCloudAdapter } from "./pcloud.js";
 
 describe("PCloudAdapter", () => {
   it("lists folders and files with lossless string IDs", async () => {
-    const fetch = vi.fn(async () =>
+    const fetch = vi.fn(async (_input: string | URL | Request) =>
       new Response(
         JSON.stringify({
           result: 0,
