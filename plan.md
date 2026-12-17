@@ -6,6 +6,22 @@ Build a personal, single-user web UI to browse pCloud files, add/remove tags, an
 
 The pCloud API exposes file and folder operations, but no general-purpose custom-tag operation. Tags therefore stay local and are not visible in pCloud or other clients.
 
+## Progress checklist
+
+- [x] TypeScript workspace and backend test/build/lint scripts
+- [x] Typed pCloud config loading and validation
+- [x] Read-only pCloud `listfolder` adapter with mocked HTTP tests
+- [x] Preserve pCloud IDs as strings at the API boundary
+- [x] GitHub Actions workflow for tests, backend type-check, and build
+- [x] Local Fastify folder-listing API, loopback-only startup, and configured-origin CORS
+- [x] Backend tests passing (3 source test files, 13 tests)
+- [ ] Scaffold the React/Vite frontend and browse folders/files
+- [ ] Add local SQLite tag persistence and tag API
+- [ ] Add tag editing UI and tag-based filtering
+- [ ] Implement refresh/recovery while preserving tags through renames and temporary listing gaps
+- [ ] Add end-to-end acceptance coverage with mocked pCloud responses
+- [ ] Complete MVP documentation and full validation
+
 ## Recommended stack
 
 - **Frontend:** React, TypeScript, Vite, and Vitest with React Testing Library.
