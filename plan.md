@@ -15,7 +15,7 @@ The pCloud API exposes file and folder operations, but no general-purpose custom
 - [x] GitHub Actions workflow for tests, backend type-check, and build
 - [x] Local Fastify folder-listing API, loopback-only startup, and configured-origin CORS
 - [x] Backend tests passing (3 source test files, 13 tests)
-- [ ] Scaffold the React/Vite frontend and browse folders/files
+- [x] Scaffold the React/Vite frontend and browse folders/files
 - [ ] Add local SQLite tag persistence and tag API
 - [ ] Add tag editing UI and tag-based filtering
 - [ ] Implement refresh/recovery while preserving tags through renames and temporary listing gaps

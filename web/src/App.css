@@ -1,0 +1,74 @@
+.browser {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+  text-align: left;
+}
+
+.browser header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.browser h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 44px);
+}
+
+.browser button {
+  border: 1px solid #6b7280;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 10px 12px;
+}
+
+.contents {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.contents li {
+  border-bottom: 1px solid #d1d5db;
+}
+
+.contents li:last-child {
+  border-bottom: 0;
+}
+
+.contents button,
+.contents div {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 0;
+  padding: 14px;
+  text-align: left;
+}
+
+.contents div {
+  justify-content: space-between;
+}
+
+.contents button span {
+  font-size: 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.contents div > span {
+  color: #6b7280;
+  font-size: 14px;
+}
