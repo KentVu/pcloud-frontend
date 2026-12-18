@@ -1,6 +1,16 @@
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { createApp } from "./app.js";
 import { loadPCloudConfig } from "./config.js";
 import { PCloudAdapter } from "./pcloud.js";
+import { TagStore } from "./tags.js";
+
+function resolveDatabasePath(databasePath: string): string {
+  if (databasePath.startsWith("~/")) {
+    return join(homedir(), databasePath.slice(2));
+  }
+  return databasePath;
+}
 
 async function start(): Promise<void> {
   const config = await loadPCloudConfig(
@@ -16,6 +26,11 @@ async function start(): Promise<void> {
   const app = createApp({
     pcloud: new PCloudAdapter(config),
     frontendOrigin,
+    tags: new TagStore(
+      resolveDatabasePath(
+        process.env.TAG_DATABASE_PATH ?? "~/.pcloud-tags.sqlite",
+      ),
+    ),
   });
   const address = await app.listen({ host: "127.0.0.1", port });
   console.log(`pCloud service listening at ${address}`);
