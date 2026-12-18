@@ -1,17 +1,5 @@
-export type PCloudEntry = {
-  id: string;
-  name: string;
-  kind: "folder" | "file";
-  parentId: string | null;
-  modified: string | null;
-  size: number | null;
-};
-
-export type PCloudFolderListing = {
-  id: string;
-  name: string;
-  contents: PCloudEntry[];
-};
+import type { PCloudEntry, PCloudFolderListing } from "../../shared/api.js";
+export type { PCloudEntry, PCloudFolderListing } from "../../shared/api.js";
 
 type PCloudAdapterOptions = {
   baseUrl: string;

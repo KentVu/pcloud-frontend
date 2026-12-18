@@ -113,6 +113,7 @@ export class TagStore {
          WHERE tag_id = (SELECT id FROM tags WHERE name = ?)
          ORDER BY file_id`,
       );
+      this.selectFileIds.setReadBigInts(true);
     } catch (error) {
       if (database?.isOpen) {
         database.close();

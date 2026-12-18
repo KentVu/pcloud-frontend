@@ -1,20 +1,15 @@
 import { useEffect, useState } from "react";
+import type { PCloudFolderListing } from "../../shared/api";
 import "./App.css";
 
-type FolderItem = {
-  id: string;
-  name: string;
-  kind: "folder" | "file";
-  parentId: string;
-  modified: string | null;
-  size: number | null;
-};
-
-type FolderListing = {
-  id: string;
-  name: string;
-  contents: FolderItem[];
-};
+async function loadFolder(folderId: string): Promise<PCloudFolderListing> {
+  const response = await fetch(`/folders/${folderId}`);
+  const body = await response.json();
+  if (!response.ok) {
+    throw new Error(body.error ?? "Unable to load pCloud folder");
+  }
+  return body as PCloudFolderListing;
+}
 
 function formatSize(size: number | null): string {
   if (size === null) return "";
@@ -25,21 +20,17 @@ function formatSize(size: number | null): string {
 
 function App() {
   const [folderId, setFolderId] = useState("0");
-  const [listing, setListing] = useState<FolderListing | null>(null);
+  const [listing, setListing] = useState<PCloudFolderListing | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
 
-    fetch(`/folders/${folderId}`)
-      .then(async (response) => {
-        const body = await response.json();
-        if (!response.ok) {
-          throw new Error(body.error ?? "Unable to load pCloud folder");
-        }
+    loadFolder(folderId)
+      .then((result) => {
         if (!active) return;
-        setListing(body as FolderListing);
+        setListing(result);
       })
       .catch((reason: unknown) => {
         if (!active) return;
