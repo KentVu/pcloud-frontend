@@ -1,20 +1,6 @@
 import { useEffect, useState } from "react";
+import type { PCloudFolderListing } from "../../shared/api";
 import "./App.css";
-
-type FolderItem = {
-  id: string;
-  name: string;
-  kind: "folder" | "file";
-  parentId: string;
-  modified: string | null;
-  size: number | null;
-};
-
-type FolderListing = {
-  id: string;
-  name: string;
-  contents: FolderItem[];
-};
 
 function formatSize(size: number | null): string {
   if (size === null) return "";
@@ -25,7 +11,7 @@ function formatSize(size: number | null): string {
 
 function App() {
   const [folderId, setFolderId] = useState("0");
-  const [listing, setListing] = useState<FolderListing | null>(null);
+  const [listing, setListing] = useState<PCloudFolderListing | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -39,7 +25,7 @@ function App() {
           throw new Error(body.error ?? "Unable to load pCloud folder");
         }
         if (!active) return;
-        setListing(body as FolderListing);
+        setListing(body as PCloudFolderListing);
       })
       .catch((reason: unknown) => {
         if (!active) return;
