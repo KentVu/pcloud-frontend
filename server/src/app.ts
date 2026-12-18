@@ -1,9 +1,11 @@
 import Fastify from "fastify";
 import type { PCloudAdapter } from "./pcloud.js";
+import type { TagStore } from "./tags.js";
 
 type AppOptions = {
   pcloud: Pick<PCloudAdapter, "listFolder">;
   frontendOrigin: string;
+  tags?: Pick<TagStore, "attach" | "detach" | "listForFile" | "findFiles">;
 };
 
 export function createApp(options: AppOptions) {
